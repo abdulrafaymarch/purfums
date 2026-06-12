@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shayan Perfumes | Luxury Fragrance House</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef9f0;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo,
+        .nav-links a,
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e8e0d5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d4af7a;
+            border-radius: 10px;
+        }
+
+        .announcement-bar {
+            background-color: #d4af7a;
+            color: #1a1a1a;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 1001;
+            font-weight: 600;
+        }
+
+        .announcement-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .announcement-slide {
+            min-width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0 20px;
+        }
+
+        .announcement-slide i {
+            margin: 0 5px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 249, 240, 0.98);
+            backdrop-filter: blur(14px);
+            z-index: 1000;
+            padding: 0.9rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 122, 0.3);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c9a04b, #8b6914);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .logo i {
+            background: none;
+            color: #d4af7a;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 1.05rem;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #d4af7a;
+            border-bottom: 2px solid #d4af7a;
+            padding-bottom: 6px;
+        }
+
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #d4af7a;
+            color: #d4af7a;
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .lang-btn:hover {
+            background: #d4af7a;
+            color: #fff;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #d4af7a;
+            border-radius: 12px;
+            padding: 8px 0;
+            min-width: 100px;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .lang-selector:hover .lang-dropdown {
+            display: block;
+        }
+
+        .lang-dropdown a {
+            display: block;
+            padding: 8px 15px;
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .lang-dropdown a:hover {
+            background: #d4af7a;
+            color: #fff;
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: #d4af7a;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ========== NEW HERO SLIDER SECTION ========== */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.2, 1);
+        }
+
+        .slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .slide-content h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            text-shadow: 0 2px 25px rgba(0, 0, 0, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .slide-content p {
+            font-size: 1.25rem;
+            max-width: 580px;
+            margin: 0 auto 1.5rem;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn i {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .slider-prev {
+            left: 20px;
+        }
+
+        .slider-next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #d4af7a;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.05);
+            background: #20b859;
+            color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            position: relative;
+            color: #1a1a1a;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 3px;
+            background: #d4af7a;
+            margin: 14px auto 0;
+            border-radius: 4px;
+        }
+
+        .categories-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .cat-card {
+            background: #fff;
+            border-radius: 28px;
+            overflow: hidden;
+            width: 270px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            border: 1px solid rgba(212, 175, 122, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-12px);
+            border-color: #d4af7a;
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .cat-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .cat-card:hover .cat-img {
+            transform: scale(1.03);
+        }
+
+        .cat-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .cat-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .cat-info p {
+            color: #5a5a5a;
+            font-weight: 400;
+        }
+
+        .faq-section {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .faq-item:hover {
+            border-color: #d4af7a;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.3rem 1.8rem;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover {
+            color: #d4af7a;
+            background: rgba(212, 175, 122, 0.05);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: #d4af7a;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            padding: 0 1.8rem;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            color: #5a5a5a;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 1.8rem 1.3rem 1.8rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #d4af7a;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #d4af7a;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            z-index: 2;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        .product-card h3 {
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .product-card p {
+            color: #5a5a5a;
+            font-weight: 400;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #d4af7a;
+            margin: 0.5rem 0;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .wa-order-btn {
+            background: transparent;
+            border: 1.5px solid #25D366;
+            color: #25D366;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .wa-order-btn:hover {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .cat-tab {
+            background: transparent;
+            border: 1px solid #d4af7a;
+            color: #d4af7a;
+            padding: 8px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+        }
+
+        .cat-tab.active,
+        .cat-tab:hover {
+            background: #d4af7a;
+            color: #fff;
+        }
+
+        .bestsellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .bestsellers-grid .product-img {
+            height: 240px;
+        }
+
+        .reviews-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 1.8rem;
+            max-width: 320px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .review-card i.fa-quote-left {
+            color: #d4af7a;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .review-card p {
+            color: #1a1a1a;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .review-card h4 {
+            color: #d4af7a;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        .gift-section {
+            background: linear-gradient(135deg, #f5ede0, #fef9f0);
+            border-radius: 48px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 3rem auto;
+            border: 1px solid #d4af7a30;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .gift-section h2 {
+            font-weight: 800;
+        }
+
+        .gift-section p {
+            font-weight: 400;
+        }
+
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: #fff;
+            border-radius: 48px;
+            padding: 2.8rem;
+            align-items: stretch;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(212, 175, 122, 0.2);
+        }
+
+        .contact-info,
+        .contact-form {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-size: 1.9rem;
+            margin-bottom: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .info-detail {
+            margin: 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .info-detail i {
+            width: 32px;
+            font-size: 1.3rem;
+            color: #d4af7a;
+            flex-shrink: 0;
+        }
+
+        .info-detail span {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .direct-wa {
+            background: rgba(212, 175, 122, 0.1);
+            padding: 12px 16px;
+            border-radius: 40px;
+            margin-top: 20px;
+            border-left: 3px solid #25D366;
+        }
+
+        .direct-wa a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #f8f4ed;
+            border: 1px solid #e0d6ca;
+            border-radius: 32px;
+            color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d4af7a;
+        }
+
+        .btn-submit {
+            background: #d4af7a;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #c29b5c;
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        footer {
+            background: #1a1a1a;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 4rem;
+            padding: 3rem 2rem 1.5rem;
+            color: #e0d6ca;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            color: #d4af7a;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            font-weight: 700;
+        }
+
+        .footer-col h4:hover {
+            opacity: 0.8;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #bcae9a;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: 0.2s;
+            font-weight: 400;
+        }
+
+        .footer-col a:hover {
+            color: #d4af7a;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            color: #bcae9a;
+        }
+
+        .social-icons a:hover {
+            color: #d4af7a;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid #2a2a2a;
+            font-size: 0.8rem;
+            color: #8e7f6e;
+            font-weight: 400;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+        }
+
+        .page.active-page {
+            display: block;
+            animation: pageFade 0.65s forwards;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .slide-content h1 {
+                font-size: 3.5rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: #fff;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s ease;
+                z-index: 999;
+                border-right: 1px solid #d4af7a;
+                box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .lang-selector {
+                margin-left: auto;
+                margin-right: 15px;
+            }
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            .slide-content p {
+                font-size: 0.9rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-img {
+                height: 220px;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+            .info-detail {
+                gap: 12px;
+            }
+            .info-detail i {
+                width: 28px;
+                font-size: 1.1rem;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .category-tabs {
+                gap: 0.6rem;
+            }
+            .cat-tab {
+                padding: 6px 16px;
+                font-size: 0.8rem;
+            }
+            .slider-btn {
+                width: 35px;
+                height: 35px;
+            }
+            .slider-btn i {
+                font-size: 1rem;
+            }
+            .slider-prev {
+                left: 10px;
+            }
+            .slider-next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            .btn-wa {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .price {
+                font-size: 1.3rem;
+            }
+            .announcement-slide {
+                font-size: 0.6rem;
+            }
+            .info-detail {
+                font-size: 0.85rem;
+            }
+            .info-detail span {
+                font-size: 0.85rem;
+            }
+            .direct-wa {
+                padding: 10px 12px;
+            }
+            .direct-wa a {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-slider" id="announcementSlider">
+            <div class="announcement-slide en">📦 Order deliveries will start from 30th May 2026, Insha'Allah 🌙</div>
+            <div class="announcement-slide en">🎉 Free shipping on orders over $60! Use code: SHAYAN10</div>
+            <div class="announcement-slide en">⏰ Pre-book now & get 15% off + free sample vial!</div>
+            <div class="announcement-slide ur" style="display:none">📦 آرڈر کی ڈیلیوری 30 مئی 2026 سے شروع ہوگی،
+                انشاءاللہ 🌙</div>
+            <div class="announcement-slide ur" style="display:none">🎉 $60 سے زائد آرڈرز پر مفت شپنگ! کوڈ استعمال کریں:
+                SHAYAN10</div>
+            <div class="announcement-slide ur" style="display:none">⏰ پری بک کریں اور 15% چھوٹ + مفت نمونہ حاصل کریں!
+            </div>
+            <div class="announcement-slide ar" style="display:none">📦 سيبدأ تسليم الطلبات اعتبارًا من 30 مايو 2026، إن
+                شاء الله 🌙</div>
+            <div class="announcement-slide ar" style="display:none">🎉 شحن مجاني للطلبات التي تزيد عن 60 دولارًا! استخدم
+                الرمز: SHAYAN10</div>
+            <div class="announcement-slide ar" style="display:none">⏰ احجز مسبقًا واحصل على خصم 15٪ + عينة مجانية!</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="navbar">
+            <div class="logo" id="logoHomeBtn"><i class="fas fa-crown"></i> SHAYAN PERFUMES</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" data-page="home" class="nav-link active" data-en="Home" data-ur="ہوم"
+                        data-ar="الرئيسية">Home</a></li>
+                <li><a href="#" data-page="products" class="nav-link" data-en="Perfumes" data-ur="عطور"
+                        data-ar="العطور">Perfumes</a></li>
+                <li><a href="#" data-page="contact" class="nav-link" data-en="Contact" data-ur="رابطہ"
+                        data-ar="اتصل">Contact</a></li>
+            </ul>
+            <div class="lang-selector">
+                <button class="lang-btn" id="langBtn"><i class="fas fa-globe"></i> English <i
+                        class="fas fa-chevron-down"></i></button>
+                <div class="lang-dropdown">
+                    <a href="#" data-lang="en">🇬🇧 English</a>
+                    <a href="#" data-lang="ur">🇵🇰 اردو</a>
+                    <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                </div>
+            </div>
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active-page">
+            <!-- NEW HERO SLIDER SECTION -->
+            <div class="hero-slider">
+                <div class="slider-container">
+                    <div class="slider-wrapper" id="sliderWrapper">
+                        <div class="slide" style="background-image: url('asstes/image\ 20\ \(7\).png');">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                              
+   
+                           
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('asstes/image\ 21\ \(9\).png');">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h1 data-en="Premium Quality" data-ur="اعلیٰ معیار" data-ar="جودة فاخرة">Premium Quality</h1>
+                                <p data-en="Experience the finest ingredients from around the world." data-ur="دنیا بھر سے بہترین اجزاء کا تجربہ کریں۔" data-ar="اختبر أفضل المكونات من جميع أنحاء العالم.">Experience the finest ingredients from around the world.</p>
+                                <a href="#" class="btn-wa" id="heroWaBtn2" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('asstes/image\ 22\ \(4\).png');">
+                            <div class="slide-overlay"></div>
+                            <div class="slide-content">
+                                <h1 data-en="Luxury Collection" data-ur="لگژری کلیکشن" data-ar="مجموعة فاخرة">Luxury Collection</h1>
+                                <p data-en="Discover our exclusive range of premium perfumes." data-ur="ہمارے پریمیم پرفیومز کی خصوصی رینج دریافت کریں۔" data-ar="اكتشف مجموعتنا الحصرية من العطور الفاخرة.">Discover our exclusive range of premium perfumes.</p>
+                                <a href="#" class="btn-wa" id="heroWaBtn3" data-en="Shop Now" data-ur="ابھی خریدیں" data-ar="تسوق الآن"><i class="fab fa-whatsapp"></i> Shop Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-btn slider-prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></div>
+                    <div class="slider-btn slider-next" id="sliderNext"><i class="fas fa-chevron-right"></i></div>
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+
+            <section style="padding: 5rem 2rem 3rem;">
+                <div class="section-title" data-en="Shop by Category" data-ur="قسموں کے مطابق خریدیں"
+                    data-ar="تسوق حسب الفئة">Shop by Category</div>
+                <div class="categories-grid">
+                    <div class="cat-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="cat-img" style="background-image: url('asstes/Oud Collection.webp');"></div>
+                        <div class="cat-info">
+                            <h3 data-en="Oud Collection" data-ur="عود کلیکشن" data-ar="مجموعة العود">Oud Collection</h3>
+                            <p data-en="Deep, woody richness" data-ur="گہری، لکڑی والی خوشبو" data-ar="غنى عميق وخشبي">
+                                Deep, woody richness</p>
+                        </div>
+                    </div>
+                    <div class="cat-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="cat-img" style="background-image: url('asstes/Fresh Citrus.jpg');"></div>
+                        <div class="cat-info">
+                            <h3 data-en="Fresh Citrus" data-ur="تازہ لیموں" data-ar="حامض طازج">Fresh Citrus</h3>
+                            <p data-en="Zesty & vibrant" data-ur="تیز اور توانا" data-ar="منعش وحيوي">Zesty & vibrant
+                            </p>
+                        </div>
+                    </div>
+                    <div class="cat-card" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="cat-img" style="background-image: url('asstes/Floral Elegance.webp');"></div>
+                        <div class="cat-info">
+                            <h3 data-en="Floral Elegance" data-ur="پھولوں کی خوبصورتی" data-ar="أناقة زهرية">Floral
+                                Elegance</h3>
+                            <p data-en="Romantic & feminine" data-ur="رومانوی اور نسائی" data-ar="رومانسي وأنثوي">
+                                Romantic & feminine</p>
+                        </div>
+                    </div>
+                    <div class="cat-card" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="cat-img" style="background-image: url('asstes/Amber & Spices.webp');"></div>
+                        <div class="cat-info">
+                            <h3 data-en="Amber & Spices" data-ur="امبر اور مسالے" data-ar="العنبر والتوابل">Amber &
+                                Spices</h3>
+                            <p data-en="Warm seduction" data-ur="گرم کشش" data-ar="إغراء دافئ">Warm seduction</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section style="padding: 2rem 2rem 4rem;">
+                <div class="section-title" data-en="Why Shayan Perfumes?" data-ur="کیوں شیان پرفیومز؟"
+                    data-ar="لماذا شايان للعطور؟">Why Shayan Perfumes?</div>
+                <div
+                    style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem; max-width: 1200px; margin: auto;">
+                    <div style="text-align: center; max-width: 280px;" data-aos="flip-up" data-aos-delay="100"><i
+                            class="fas fa-certificate" style="font-size: 2.5rem; color:#d4af7a;"></i>
+                        <h3 style="margin: 1rem 0;" data-en="100% Premium" data-ur="100% اعلیٰ معیار"
+                            data-ar="100٪ فاخر">100% Premium</h3>
+                        <p data-en="Authentic perfume oils & premium blends." data-ur="خالص عطر کے تیل اور اعلیٰ مرکب"
+                            data-ar="زيوت عطور أصلية ومزيج فاخر.">Authentic perfume oils & premium blends.</p>
+                    </div>
+                    <div style="text-align: center; max-width: 280px;" data-aos="flip-up" data-aos-delay="200"><i
+                            class="fas fa-truck-fast" style="font-size: 2.5rem; color:#d4af7a;"></i>
+                        <h3 style="margin: 1rem 0;" data-en="Free Shipping" data-ur="مفت شپنگ" data-ar="شحن مجاني">Free
+                            Shipping</h3>
+                        <p data-en="On orders above $60. Worldwide delivery."
+                            data-ur="$60 سے زائد آرڈرز پر۔ دنیا بھر میں ڈیلیوری"
+                            data-ar="للطلبات التي تزيد عن 60 دولارًا. توصيل عالمي">On orders above $60. Worldwide
+                            delivery.</p>
+                    </div>
+                    <div style="text-align: center; max-width: 280px;" data-aos="flip-up" data-aos-delay="300"><i
+                            class="fas fa-hand-holding-heart" style="font-size: 2.5rem; color:#d4af7a;"></i>
+                        <h3 style="margin: 1rem 0;" data-en="Samples Available" data-ur="نمونے دستیاب"
+                            data-ar="عينات متوفرة">Samples Available</h3>
+                        <p data-en="Try before you buy — tester vials included."
+                            data-ur="خریدنے سے پہلے آزمائیں — ٹیسٹر وائلز شامل ہیں"
+                            data-ar="جرب قبل الشراء — قوارير تجريبية متضمنة">Try before you buy — tester vials included.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="faq-section" data-aos="fade-up">
+                <div class="section-title" data-en="Frequently Asked Questions" data-ur="اکثر پوچھے گئے سوالات"
+                    data-ar="الأسئلة الشائعة">Frequently Asked Questions</div>
+                <div class="faq-item"><button class="faq-question"><span data-en="How long does shipping take?"
+                            data-ur="شپنگ میں کتنا وقت لگتا ہے؟" data-ar="كم من الوقت يستغرق الشحن؟">How long does
+                            shipping take?</span> <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="Standard shipping takes 3-5 business days. Express shipping available for 1-2 days worldwide."
+                        data-ur="معیاری شپنگ میں 3-5 کاروباری دن لگتے ہیں۔ ایکسپریس شپنگ دنیا بھر میں 1-2 دنوں میں دستیاب ہے۔"
+                        data-ar="الشحن القياسي يستغرق 3-5 أيام عمل. الشحن السريع متاح خلال 1-2 يوم في جميع أنحاء العالم.">
+                        Standard shipping takes 3-5 business days. Express shipping available for 1-2 days worldwide.
+                    </div>
+                </div>
+                <div class="faq-item"><button class="faq-question"><span data-en="Are your perfumes original?"
+                            data-ur="کیا آپ کے عطور اصلی ہیں؟" data-ar="هل عطوركم أصلية؟">Are your perfumes
+                            original?</span> <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="Yes! 100% authentic premium-grade perfume oils sourced from France & UAE. No cheap fillers."
+                        data-ur="جی ہاں! 100% مستند اعلیٰ درجے کے عطر کے تیل فرانس اور یو اے ای سے حاصل کیے گئے ہیں۔ کوئی سستا فلر نہیں۔"
+                        data-ar="نعم! 100٪ زيوت عطر أصلية فاخرة من فرنسا والإمارات. لا حشوات رخيصة.">Yes! 100% authentic
+                        premium-grade perfume oils sourced from France & UAE. No cheap fillers.</div>
+                </div>
+                <div class="faq-item"><button class="faq-question"><span data-en="Do you offer returns?"
+                            data-ur="کیا آپ واپسی کی پیشکش کرتے ہیں؟" data-ar="هل تقدمون خدمة الإرجاع؟">Do you offer
+                            returns?</span> <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="We offer a 7-day return policy if the bottle is unopened. Samples are available for trial before full purchase."
+                        data-ur="اگر بوتل کھولی نہ گئی ہو تو ہم 7 دن کی واپسی کی پالیسی پیش کرتے ہیں۔ مکمل خریداری سے پہلے نمونے آزمائش کے لیے دستیاب ہیں۔"
+                        data-ar="نقدم سياسة إرجاع لمدة 7 أيام إذا كانت الزجاجة غير مفتوحة. العينات متاحة للتجربة قبل الشراء الكامل.">
+                        We offer a 7-day return policy if the bottle is unopened. Samples are available for trial before
+                        full purchase.</div>
+                </div>
+                <div class="faq-item"><button class="faq-question"><span data-en="How to order on WhatsApp?"
+                            data-ur="واٹس ایپ پر آرڈر کیسے کریں؟" data-ar="كيف أطلب عبر واتساب؟">How to order on
+                            WhatsApp?</span> <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="Simply click the WhatsApp button on any product or the hero section. Share your details and our team will assist you within minutes."
+                        data-ur="بس کسی بھی پروڈکٹ یا ہیرو سیکشن پر واٹس ایپ بٹن پر کلک کریں۔ اپنی تفصیلات شیئر کریں اور ہماری ٹیم منٹوں میں آپ کی مدد کرے گی۔"
+                        data-ar="ما عليك سوى النقر على زر واتساب على أي منتج أو قسم البطل. شارك تفاصيلك وسيساعدك فريقنا في غضون دقائق.">
+                        Simply click the WhatsApp button on any product or the hero section. Share your details and our
+                        team will assist you within minutes.</div>
+                </div>
+                <div class="faq-item"><button class="faq-question"><span data-en="Do you offer international shipping?"
+                            data-ur="کیا آپ بین الاقوامی شپنگ کی پیشکش کرتے ہیں؟" data-ar="هل تقدمون شحنًا دوليًا؟">Do
+                            you offer international shipping?</span> <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="Yes, we ship worldwide! Delivery time varies by location, typically 5-10 business days."
+                        data-ur="جی ہاں، ہم دنیا بھر میں شپنگ کرتے ہیں! ڈیلیوری کا وقت مقام کے لحاظ سے مختلف ہوتا ہے، عام طور پر 5-10 کاروباری دن۔"
+                        data-ar="نعم، نشحن في جميع أنحاء العالم! يختلف وقت التسليم حسب الموقع، عادة 5-10 أيام عمل.">Yes,
+                        we ship worldwide! Delivery time varies by location, typically 5-10 business days.</div>
+                </div>
+                <div class="faq-item"><button class="faq-question"><span data-en="Can I get a sample before buying?"
+                            data-ur="کیا میں خریدنے سے پہلے نمونہ حاصل کر سکتا ہوں؟"
+                            data-ar="هل يمكنني الحصول على عينة قبل الشراء؟">Can I get a sample before buying?</span> <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"
+                        data-en="Absolutely! We offer sample vials for all our fragrances. Contact us on WhatsApp to order samples."
+                        data-ur="بالکل! ہم اپنی تمام خوشبوؤں کے نمونے کی شیشیاں پیش کرتے ہیں۔ نمونے آرڈر کرنے کے لیے واٹس ایپ پر ہم سے رابطہ کریں۔"
+                        data-ar="بالتأكيد! نقدم قوارير عينات لجميع عطورنا. اتصل بنا عبر واتساب لطلب العينات.">
+                        Absolutely! We offer sample vials for all our fragrances. Contact us on WhatsApp to order
+                        samples.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTS PAGE - FULLY TRANSLATED -->
+        <div id="products-page" class="page">
+            <section style="padding: 8rem 2rem 3rem;">
+                <div class="section-title" data-en="Our Signature Perfumes" data-ur="ہمارے خاص عطور"
+                    data-ar="عطورنا المميزة">Our Signature Perfumes</div>
+                <div class="category-tabs">
+                    <button class="cat-tab active" data-filter="all" data-en="All" data-ur="سب"
+                        data-ar="الكل">All</button>
+                    <button class="cat-tab" data-filter="oud" data-en="Oud" data-ur="عود" data-ar="عود">Oud</button>
+                    <button class="cat-tab" data-filter="fresh" data-en="Fresh" data-ur="تازہ"
+                        data-ar="طازج">Fresh</button>
+                    <button class="cat-tab" data-filter="floral" data-en="Floral" data-ur="پھول"
+                        data-ar="زهري">Floral</button>
+                    <button class="cat-tab" data-filter="amber" data-en="Amber" data-ur="امبر"
+                        data-ar="عنبر">Amber</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product 1 to 14 (same as before) -->
+                    <div class="product-card" data-category="oud"><div class="badge"><span data-en="🌟 Best Seller" data-ur="🌟 بہترین فروخت" data-ar="🌟 الأكثر مبيعا">🌟 Best Seller</span></div><img class="product-img" src="asstes/Oud Royale.webp"><h3><span data-en="Oud Royale" data-ur="عود رائل" data-ar="عود رويال">Oud Royale</span></h3><p><span data-en="Smoky agarwood + saffron" data-ur="دھواں دار اگر لکڑی + زعفران" data-ar="خشب العود المدخن + الزعفران">Smoky agarwood + saffron</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8</div><div class="price">$69</div><a href="#" class="wa-order-btn" data-name="Oud Royale" data-price="$69" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="oud"><div class="badge"><span data-en="💎 Limited" data-ur="💎 محدود" data-ar="💎 محدود">💎 Limited</span></div><img class="product-img" src="asstes/Velvet Oud.webp"><h3><span data-en="Velvet Oud" data-ur="مخمل عود" data-ar="عود مخملي">Velvet Oud</span></h3><p><span data-en="Leather & oud" data-ur="چمڑا اور عود" data-ar="جلود و عود">Leather & oud</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.9</div><div class="price">$109</div><a href="#" class="wa-order-btn" data-name="Velvet Oud" data-price="$109" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="oud"><div class="badge"><span data-en="✨ Premium" data-ur="✨ پریمیم" data-ar="✨ فاخر">✨ Premium</span></div><img class="product-img" src="asstes/717ks2Qq-LL.jpg"><h3><span data-en="Black Oud" data-ur="بلیک عود" data-ar="عود أسود">Black Oud</span></h3><p><span data-en="Dark, intense oud" data-ur="گہرا، شدید عود" data-ar="عود داكن ومكثف">Dark, intense oud</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div><div class="price">$129</div><a href="#" class="wa-order-btn" data-name="Black Oud" data-price="$129" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="fresh"><div class="badge"><span data-en="🌿 New" data-ur="🌿 نیا" data-ar="🌿 جديد">🌿 New</span></div><img class="product-img" src="asstes/Sea Breeze.webp"><h3><span data-en="Sea Breeze" data-ur="سمندری بادی" data-ar="نسيم البحر">Sea Breeze</span></h3><p><span data-en="Marine & white musk" data-ur="سمندری اور سفید مشک" data-ar="بحر ومسك أبيض">Marine & white musk</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.6</div><div class="price">$49</div><a href="#" class="wa-order-btn" data-name="Sea Breeze" data-price="$49" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="fresh"><img class="product-img" src="asstes/Citrus Splash.webp"><h3><span data-en="Citrus Splash" data-ur="لیموں سپلیش" data-ar="رشفة حمضية">Citrus Splash</span></h3><p><span data-en="Lemon & orange blossom" data-ur="لیموں اور نارنگی کے پھول" data-ar="ليمون وزهر البرتقال">Lemon & orange blossom</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.5</div><div class="price">$44</div><a href="#" class="wa-order-btn" data-name="Citrus Splash" data-price="$44" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="fresh"><div class="badge"><span data-en="🏝️ Summer" data-ur="🏝️ گرمی" data-ar="🏝️ صيف">🏝️ Summer</span></div><img class="product-img" src="asstes/Aqua Fresh.webp"><h3><span data-en="Aqua Fresh" data-ur="ایکوا تازہ" data-ar="أكوا فريش">Aqua Fresh</span></h3><p><span data-en="Oceanic breeze" data-ur="سمندری ہوا" data-ar="نسيم محيطي">Oceanic breeze</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.4</div><div class="price">$39</div><a href="#" class="wa-order-btn" data-name="Aqua Fresh" data-price="$39" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="floral"><div class="badge"><span data-en="🌸 Editor's Choice" data-ur="🌸 ایڈیٹر کی پسند" data-ar="🌸 اختيار المحرر">🌸 Editor's Choice</span></div><img class="product-img" src="asstes/Midnight Bloom.webp"><h3><span data-en="Midnight Bloom" data-ur="آدھی رات کا کھلنا" data-ar="منتصف الليل تزهر">Midnight Bloom</span></h3><p><span data-en="Rose & jasmine" data-ur="گلاب اور چمیلی" data-ar="ورد وياسمين">Rose & jasmine</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.7</div><div class="price">$79</div><a href="#" class="wa-order-btn" data-name="Midnight Bloom" data-price="$79" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="floral"><div class="badge"><span data-en="💐 Romantic" data-ur="💐 رومانوی" data-ar="💐 رومانسي">💐 Romantic</span></div><img class="product-img" src="asstes/Gardenia.webp"><h3><span data-en="Gardenia" data-ur="گارڈنیا" data-ar="غاردينيا">Gardenia</span></h3><p><span data-en="White florals" data-ur="سفید پھول" data-ar="أزهار بيضاء">White florals</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> 4.5</div><div class="price">$59</div><a href="#" class="wa-order-btn" data-name="Gardenia" data-price="$59" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="floral"><div class="badge"><span data-en="🌹 Classic" data-ur="🌹 کلاسک" data-ar="🌹 كلاسيكي">🌹 Classic</span></div><img class="product-img" src="asstes/Blooming Rose.webp"><h3><span data-en="Blooming Rose" data-ur="کھلتا گلاب" data-ar="وردة متفتحة">Blooming Rose</span></h3><p><span data-en="Fresh rose & peony" data-ur="تازہ گلاب اور پیونی" data-ar="وردة طازجة وبيوني">Fresh rose & peony</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div><div class="price">$69</div><a href="#" class="wa-order-btn" data-name="Blooming Rose" data-price="$69" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="floral"><div class="badge"><span data-en="🪻 Premium" data-ur="🪻 پریمیم" data-ar="🪻 فاخر">🪻 Premium</span></div><img class="product-img" src="asstes/Lavender Dream.webp"><h3><span data-en="Lavender Dream" data-ur="لیوینڈر ڈریم" data-ar="حلم الخزامى">Lavender Dream</span></h3><p><span data-en="Calming lavender & vanilla" data-ur="پرسکون لیوینڈر اور ونیلا" data-ar="لافندر وفانيلا مهدئان">Calming lavender & vanilla</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8</div><div class="price">$74</div><a href="#" class="wa-order-btn" data-name="Lavender Dream" data-price="$74" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="amber"><div class="badge"><span data-en="🔥 Hot Pick" data-ur="🔥 مقبول انتخاب" data-ar="🔥 اختيار ساخن">🔥 Hot Pick</span></div><img class="product-img" src="asstes/Amber & Spices.webp"><h3><span data-en="Royal Amber" data-ur="رائل امبر" data-ar="عنبر ملكي">Royal Amber</span></h3><p><span data-en="Vanilla & sandalwood" data-ur="ونیلا اور صندل کی لکڑی" data-ar="فانيلا وصندل">Vanilla & sandalwood</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5.0</div><div class="price">$89</div><a href="#" class="wa-order-btn" data-name="Royal Amber" data-price="$89" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="amber"><div class="badge"><span data-en="🌙 Night" data-ur="🌙 رات" data-ar="🌙 ليل">🌙 Night</span></div><img class="product-img" src="asstes/Golden Amber.webp"><h3><span data-en="Golden Amber" data-ur="سنہری امبر" data-ar="عنبر ذهبي">Golden Amber</span></h3><p><span data-en="Rich amber & benzoin" data-ur="بھرپور امبر اور بینزوئن" data-ar="عنبر غني وبنزوين">Rich amber & benzoin</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8</div><div class="price">$95</div><a href="#" class="wa-order-btn" data-name="Golden Amber" data-price="$95" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="amber"><div class="badge"><span data-en="✨ Warm" data-ur="✨ گرم" data-ar="✨ دافئ">✨ Warm</span></div><img class="product-img" src="asstes/Amber Oud.webp"><h3><span data-en="Amber Oud" data-ur="امبر عود" data-ar="عنبر عود">Amber Oud</span></h3><p><span data-en="Amber & oud fusion" data-ur="امبر اور عود کا امتزاج" data-ar="مزيج العنبر والعود">Amber & oud fusion</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4.9</div><div class="price">$99</div><a href="#" class="wa-order-btn" data-name="Amber Oud" data-price="$99" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                    <div class="product-card" data-category="amber"><div class="badge"><span data-en="🔥 Exclusive" data-ur="🔥 خصوصی" data-ar="🔥 حصري">🔥 Exclusive</span></div><img class="product-img" src="asstes/Amber Noir.jpg"><h3><span data-en="Amber Noir" data-ur="امبر نوئر" data-ar="عنبر نوار">Amber Noir</span></h3><p><span data-en="Dark amber & musk" data-ur="گہرا امبر اور مشک" data-ar="عنبر داكن ومسك">Dark amber & musk</span></p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.7</div><div class="price">$119</div><a href="#" class="wa-order-btn" data-name="Amber Noir" data-price="$119" data-en="Order Now" data-ur="ابھی آرڈر کریں" data-ar="اطلب الآن"><i class="fab fa-whatsapp"></i> Order Now</a></div>
+                </div>
+            </section>
+            <div class="gift-section" data-aos="zoom-in"><i class="fas fa-gift" style="font-size: 3rem; color:#d4af7a;"></i>
+                <h2 data-en="Luxury Gift Set" data-ur="لگژری گفٹ سیٹ" data-ar="طقم هدايا فاخر">Luxury Gift Set</h2>
+                <p data-en="Buy any 2 perfumes & get a free luxury leather travel case + 5ml sample." data-ur="کوئی بھی 2 عطر خریدیں اور مفت لگژری لیدر ٹریول کیس + 5ml نمونہ حاصل کریں۔" data-ar="اشترِ أي عطرين واحصل على حقيبة سفر جلدية فاخرة مجانًا + عينة 5 مل.">Buy any 2 perfumes & get a free luxury leather travel case + 5ml sample.</p><a href="#" class="btn-wa" style="margin-top: 1rem; display: inline-flex;" id="giftWaBtn" data-en="Claim Gift Offer" data-ur="گفٹ آفر حاصل کریں" data-ar="احصل على عرض الهدية"><i class="fab fa-whatsapp"></i> Claim Gift Offer</a>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact-page" class="page">
+            <section style="padding: 8rem 2rem 4rem;">
+                <div class="section-title" data-en="Get In Touch" data-ur="رابطہ کریں" data-ar="تواصل معنا">Get In Touch</div>
+                <div class="contact-wrapper" data-aos="fade-up">
+                    <div class="contact-info">
+                        <h3><i class="fas fa-crown"></i> Shayan Perfumes</h3>
+                        <div class="info-detail"><i class="fas fa-store"></i> <span data-en="Boutique 42, Perfume Avenue, Dubai Design District" data-ur="بوتیک 42، پرفیوم ایونیو، دبئی ڈیزائن ڈسٹرکٹ" data-ar="بوتيك 42، شارع العطور، منطقة دبي للتصميم">Boutique 42, Perfume Avenue, Dubai Design District</span></div>
+                        <div class="info-detail"><i class="fab fa-whatsapp"></i> <span>WhatsApp: <strong>+92 301 9217944</strong></span></div>
+                        <div class="info-detail"><i class="fas fa-envelope"></i> <span>hello@shayanperfumes.com</span></div>
+                        <div class="info-detail"><i class="fas fa-clock"></i> <span data-en="Mon-Sat: 11AM – 8PM (GMT+5)" data-ur="پیر تا ہفتہ: 11AM – 8PM (GMT+5)" data-ar="الإثنين - السبت: 11 صباحًا – 8 مساءً (توقيت جرينتش+5)">Mon-Sat: 11AM – 8PM (GMT+5)</span></div>
+                        <div class="direct-wa"><i class="fab fa-whatsapp"></i> <strong data-en="Direct Order:" data-ur="براہ راست آرڈر:" data-ar="طلب مباشر:">Direct Order:</strong> <a href="https://wa.me/923019217944" target="_blank" data-en="Click to chat → +92 301 9217944" data-ur="چیٹ کرنے کے لیے کلک کریں → +92 301 9217944" data-ar="انقر للدردشة ← +92 301 9217944">Click to chat → +92 301 9217944</a></div>
+                    </div>
+                    <div class="contact-form">
+                        <h3 data-en="Send Inquiry" data-ur="انکوائری بھیجیں" data-ar="أرسل استفسارًا">Send Inquiry</h3>
+                        <form id="contactForm"><input type="text" id="name" placeholder="Your name" required style="margin-bottom: 1rem;"><input type="email" id="email" placeholder="Email address" style="margin-bottom: 1rem;"><textarea rows="4" id="message" placeholder="Which perfume caught your eye?" style="margin-bottom: 1rem;"></textarea><button type="submit" class="btn-submit"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button></form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col"><h4 id="footerLogoHomeBtn"><i class="fas fa-crown"></i> Shayan Perfumes</h4><p data-en="Luxury perfumes crafted with rare ingredients. Each bottle tells a story of elegance." data-ur="نایاب اجزاء سے تیار کردہ لگژری پرفیوم۔ ہر بوتل خوبصورتی کی کہانی سناتی ہے۔" data-ar="عطور فاخرة مصنوعة من مكونات نادرة. كل زجاجة تحكي قصة أناقة.">Luxury perfumes crafted with rare ingredients. Each bottle tells a story of elegance.</p><div class="social-icons"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+            <div class="footer-col"><h4 data-en="Quick Links" data-ur="فوری لنکس" data-ar="روابط سريعة">Quick Links</h4><p><a href="#" data-page="home" class="footer-nav-link" data-en="Home" data-ur="ہوم" data-ar="الرئيسية">Home</a></p><p><a href="#" data-page="products" class="footer-nav-link" data-en="Perfumes" data-ur="عطور" data-ar="العطور">Perfumes</a></p><p><a href="#" data-page="contact" class="footer-nav-link" data-en="Contact Us" data-ur="رابطہ کریں" data-ar="اتصل بنا">Contact Us</a></p><p><a href="#" data-en="Shipping Policy" data-ur="شپنگ پالیسی" data-ar="سياسة الشحن">Shipping Policy</a></p></div>
+            <div class="footer-col"><h4 data-en="Contact Info" data-ur="رابطہ کی معلومات" data-ar="معلومات الاتصال">Contact Info</h4><p><i class="fas fa-phone-alt"></i> +92 301 9217944</p><p><i class="fab fa-whatsapp"></i> WhatsApp Business</p><p><i class="far fa-envelope"></i> care@shayanperfumes.com</p></div>
+        </div>
+        <div class="copyright"><p>© 2025 Shayan Perfumes — All Rights Reserved. | Designed with <i class="fas fa-heart" style="color:#d4af7a;"></i> for perfume lovers</p></div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false, mirror: true, offset: 30 });
+
+        // Hero Slider Functionality
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('sliderPrev');
+        const nextBtn = document.getElementById('sliderNext');
+        const dotsContainer = document.getElementById('sliderDots');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        let autoSlideInterval;
+        
+        // Create dots
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentSlide) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            currentSlide = index;
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+            resetAutoSlide();
+        }
+        
+        // Next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+            resetAutoSlide();
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+            resetAutoSlide();
+        }
+        
+        // Update dots active state
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Reset auto slide timer
+        function resetAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Initialize slider
+        createDots();
+        resetAutoSlide();
+        
+        // Pause auto-slide on hover
+        const heroSlider = document.querySelector('.hero-slider');
+        heroSlider.addEventListener('mouseenter', () => {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+        });
+        heroSlider.addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Multi-slide WhatsApp buttons
+        document.querySelectorAll('.btn-wa').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open(`https://wa.me/923019217944?text=${encodeURIComponent("🌸 Hello Shayan Perfumes! I'm interested in your premium perfumes.")}`, '_blank');
+            });
+        });
+
+        // Logo Click to Home
+        const headerLogo = document.getElementById('logoHomeBtn');
+        const footerLogo = document.getElementById('footerLogoHomeBtn');
+        
+        function goToHomePage(e) {
+            e.preventDefault();
+            showPage('home');
+        }
+        
+        if (headerLogo) headerLogo.addEventListener('click', goToHomePage);
+        if (footerLogo) footerLogo.addEventListener('click', goToHomePage);
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn?.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Language Translation
+        let currentLang = 'en';
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-en][data-ur][data-ar]').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else if (el.classList.contains('btn-wa') || el.classList.contains('wa-order-btn') || el.classList.contains('btn-submit')) {
+                        const icon = el.querySelector('i');
+                        if (icon) {
+                            el.innerHTML = '';
+                            el.appendChild(icon.cloneNode(true));
+                            el.appendChild(document.createTextNode(' ' + text));
+                        } else {
+                            el.innerHTML = text;
+                        }
+                    } else {
+                        el.innerHTML = text;
+                    }
+                }
+            });
+            document.querySelectorAll('.badge span, .product-card h3 span, .product-card p span').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) el.innerHTML = text;
+            });
+            document.querySelectorAll('.announcement-slide').forEach(slide => slide.style.display = 'none');
+            document.querySelectorAll(`.announcement-slide.${lang}`).forEach(slide => slide.style.display = 'block');
+            const langBtn = document.getElementById('langBtn');
+            const langNames = { en: 'English', ur: 'اردو', ar: 'العربية' };
+            langBtn.innerHTML = `<i class="fas fa-globe"></i> ${langNames[lang]} <i class="fas fa-chevron-down"></i>`;
+            document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+            document.body.style.textAlign = lang === 'ar' ? 'right' : 'left';
+            document.querySelectorAll('.cat-tab').forEach(tab => {
+                const text = tab.getAttribute(`data-${lang}`);
+                if (text) tab.innerHTML = text;
+            });
+            document.querySelectorAll('.faq-question span, .faq-answer').forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text && !el.classList.contains('faq-answer')) el.innerHTML = text;
+                if (el.classList.contains('faq-answer') && text) el.innerHTML = text;
+            });
+        }
+
+        document.querySelectorAll('.lang-dropdown a').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const questionBtn = item.querySelector('.faq-question');
+            questionBtn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Announcement Slider
+        const announcementSlider = document.getElementById('announcementSlider');
+        const announcementSlides = document.querySelectorAll('.announcement-slide');
+        let announcementIndex = 0;
+        function nextAnnouncementSlide() {
+            const visibleSlides = Array.from(announcementSlides).filter(s => s.style.display !== 'none');
+            if (visibleSlides.length === 0) return;
+            announcementIndex = (announcementIndex + 1) % visibleSlides.length;
+            const targetSlide = visibleSlides[announcementIndex];
+            announcementSlider.style.transform = `translateX(-${Array.from(announcementSlides).indexOf(targetSlide) * 100}%)`;
+        }
+        setInterval(nextAnnouncementSlide, 4000);
+
+        // Page Routing
+        const pages = { home: document.getElementById('home-page'), products: document.getElementById('products-page'), contact: document.getElementById('contact-page') };
+        const navLinkElements = document.querySelectorAll('.nav-link');
+        const footerNavLinkElements = document.querySelectorAll('.footer-nav-link');
+
+        function showPage(pageId) {
+            Object.values(pages).forEach(p => p.classList.remove('active-page'));
+            pages[pageId].classList.add('active-page');
+            navLinkElements.forEach(link => { link.classList.remove('active'); if (link.getAttribute('data-page') === pageId) link.classList.add('active'); });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => AOS.refresh(), 200);
+        }
+
+        navLinkElements.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.getAttribute('data-page')); }));
+        footerNavLinkElements.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); const page = link.getAttribute('data-page'); if (page && pages[page]) showPage(page); }));
+
+        // Category Filter
+        const filterBtns = document.querySelectorAll('.cat-tab');
+        const products = document.querySelectorAll('.product-card');
+        if (filterBtns.length > 0) {
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.getAttribute('data-filter');
+                    products.forEach(product => { if (filter === 'all' || product.getAttribute('data-category') === filter) product.style.display = 'block'; else product.style.display = 'none'; });
+                });
+            });
+        }
+
+        const whatsappNumber = "923019217944";
+        function sendWhatsAppOrder(name, price) { window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`🛍️ Perfume Order Inquiry%0A🌸 Product: ${name}%0A💰 Price: ${price}`)}`, '_blank'); }
+        document.querySelectorAll('.wa-order-btn').forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); sendWhatsAppOrder(btn.getAttribute('data-name'), btn.getAttribute('data-price')); }));
+        document.getElementById('giftWaBtn')?.addEventListener('click', (e) => { e.preventDefault(); window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("🎁 Hi! I want to claim the Luxury Gift Set offer.")}`, '_blank'); });
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) { contactForm.addEventListener('submit', (e) => { e.preventDefault(); let name = document.getElementById('name').value.trim(); if (!name) return alert("Enter your name"); window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`📞 Contact Inquiry%0A👤 Name: ${name}%0A💬 Message: ${document.getElementById('message').value}`)}`, '_blank'); contactForm.reset(); }); }
+    </script>
+</body>
+
+</html>
